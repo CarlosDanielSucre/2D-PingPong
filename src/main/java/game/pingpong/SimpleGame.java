@@ -7,17 +7,18 @@ import java.awt.event.KeyListener;
 
 public class SimpleGame extends JPanel implements Runnable, KeyListener {
     // Player coordinates
-    private int playerX = 100;
-    private int playerY = 100;
+    private int playerX = 0;
+    private int playerY = 150;
     private final int speed = 5;
     private boolean up, down, left, right;
 
     public SimpleGame() {
-        setPreferredSize(new Dimension(600, 400));
+        setPreferredSize(new Dimension(700, 500));
         setBackground(Color.BLACK);
         setFocusable(true);
         addKeyListener(this);
     }
+
 
     // The Game Loop (runs ~60 FPS)
     @Override
@@ -45,8 +46,36 @@ public class SimpleGame extends JPanel implements Runnable, KeyListener {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.setColor(Color.GREEN);
-        g.fillRect(playerX, playerY, 40, 40); // Draw player square
+
+        // Converte para Graphics2D para ter linhas mais bonitas e grossas
+        Graphics2D g2 = (Graphics2D) g;
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+        int largura = getWidth();
+        int altura = getHeight();
+
+        // 1. DESENHAR O GRAMADO (Fundo)
+        g2.setColor(new Color(34, 139, 34)); // Verde gramado
+        g2.fillRect(0, 100, largura, altura);
+
+        // 2. DESENHAR AS LINHAS DO CAMPO
+        g2.setColor(Color.WHITE);
+        g2.setStroke(new BasicStroke(3)); // Espessura da linha (3 pixels)
+
+        // Linhas externas (margem de 20px)
+        g2.drawRect(0, 100, largura -1, altura -100);
+
+        // Linha do meio-campo
+        g2.drawLine(largura / 2, 100, largura / 2, altura );
+
+        // Grande área esquerda e direita
+        int raioLateral = 100;
+        g2.drawOval(- raioLateral, 200, raioLateral * 2, raioLateral * 2);
+        g2.drawOval(largura - raioLateral, 200, raioLateral * 2, raioLateral * 2);
+
+        // 3. DESENHAR O JOGADOR (Fica por cima do campo)
+        g2.setColor(Color.YELLOW); // Mudei para amarelo para destacar no verde
+        g2.fillRect(playerX, playerY, 30, 80);
     }
 
     // Handle keyboard input
