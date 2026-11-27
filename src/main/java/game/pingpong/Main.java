@@ -1,20 +1,22 @@
 package game.pingpong;
-import javax.swing.*;
-import java.awt.*;
 
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 
 public class Main {
     public static void main(String[] args) {
-        JFrame window = new JFrame("Ping Pong 2D");
-        SimpleGame gamePanel = new SimpleGame();
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Turbo Pong '97");
+            SimpleGame game = new SimpleGame();
 
-        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        window.setResizable(false);
-        window.add(gamePanel);
-        window.pack();
-        window.setLocationRelativeTo(null); // Center on screen
-        window.setVisible(true);
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setResizable(false);
+            frame.add(game);
+            frame.pack();
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
 
-        new Thread(gamePanel).start(); // Start the game loop
+            game.start();
+        });
     }
 }
